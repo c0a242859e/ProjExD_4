@@ -93,9 +93,16 @@ class Bird(pg.sprite.Sprite):
             if key_lst[k]:
                 sum_mv[0] += mv[0]
                 sum_mv[1] += mv[1]
-        self.rect.move_ip(self.speed*sum_mv[0], self.speed*sum_mv[1])
+
+        # 追加機能1：高速化（左Shift押下時は移動速度を2倍にする）
+        move_speed = self.speed  # デフォルト10
+        if key_lst[pg.K_LSHIFT] and (sum_mv[0] != 0 or sum_mv[1] != 0):
+            move_speed = 20  # 高速化時20
+
+        self.rect.move_ip(move_speed*sum_mv[0], move_speed*sum_mv[1])
         if check_bound(self.rect) != (True, True):
-            self.rect.move_ip(-self.speed*sum_mv[0], -self.speed*sum_mv[1])
+            self.rect.move_ip(-move_speed*sum_mv[0], -move_speed*sum_mv[1])
+
         if not (sum_mv[0] == 0 and sum_mv[1] == 0):
             self.dire = tuple(sum_mv)
             self.image = self.imgs[self.dire]
